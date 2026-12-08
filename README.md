@@ -50,8 +50,13 @@ You can use this tool to download Google Fonts for offline use, just by providin
 You need to provide the url to the Google APIs endpoint (e.g. `https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700,700i`) and you will get the following files/directories in the current working directory:
 
 
- - A file named `google-fonts-<timestamp>.css`—this will contain the CSS snippets that you need to copy in your app. You may need to update the paths to the font files.
- - A directory structure looking like this: `fonts/<font-name>/<version>/<font-file>`
+ - A file named `google-fonts-<timestamp>.css`—this will contain the CSS snippets that you need to copy in your app. Use the `--css <path>` option to choose a different path; the font urls in the CSS are relative to its location.
+ - A directory structure looking like this: `fonts/<font-name>/<version>/<font-file>`. Use the `--output <dir>` option to save all the font files directly in a directory of your choice.
+
+#### Font formats
+
+
+By default, the `woff2` fonts are downloaded (supported by all modern browsers). To support older browsers (e.g. Internet Explorer 11), download more formats with the `--formats` option, listing the preferred format first (e.g. `--formats woff2,woff`). Supported formats: `woff2`, `woff` and `ttf`. The CSS rules of the preferred format are written last, so browsers use them when they can and fall back to the other formats otherwise.
 
 ![](https://i.imgur.com/yGcOPKg.gif "Example")
 
@@ -94,11 +99,20 @@ Command arguments:
   <url>  The Google APIs url.
 
 Options:
-  -h, --help     Displays this help.
-  -v, --version  Displays version information.
+  -c, --css <path>         The path of the generated CSS file (default:
+                           google-fonts-<timestamp>.css).
+  -o, --output <dir>       The directory where the font files are saved
+                           (default: fonts/<font-name>/<version>).
+  -f, --formats <formats>  Comma-separated list of font formats to download,
+                           the preferred one first (supported: woff2, woff,
+                           ttf).
+  -h, --help               Displays this help.
+  -v, --version            Displays version information.
 
 Examples:
   $ google-font-downloader https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700,700i
+  $ google-font-downloader https://fonts.googleapis.com/css?family=Open+Sans -f woff2,woff
+  $ google-font-downloader https://fonts.googleapis.com/css?family=Open+Sans -o assets/fonts -c assets/css/fonts.css
 
 Documentation can be found at https://github.com/Bloggify/google-font-downloader#readme.
 ```
